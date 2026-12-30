@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granite &amp; Ice — Curling</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>Granite <span>&amp;</span> Ice</h1>
+      <p class="tag">A complete curling match in your browser. You throw red. The house is waiting.</p>
+    </div>
+    <div class="match-card" aria-label="Match score">
+      <div class="team red"><span class="dot"></span> You · Red <strong id="score-red">0</strong></div>
+      <div class="team yellow"><span class="dot"></span> Rival · Yellow <strong id="score-yellow">0</strong></div>
+      <div class="end-label" id="end-label">End 1 of 4</div>
+    </div>
+  </header>
+
+  <section class="board-card">
+    <canvas id="ice" width="1000" height="560" tabindex="0"
+      aria-label="Curling sheet. Move the mouse to aim, hold and release to throw, hold again while the stone slides to sweep."></canvas>
+    <div id="banner" class="banner" hidden></div>
+  </section>
+
+  <section class="controls">
+    <div class="panel status-panel">
+      <div id="turn" class="turn">Your throw</div>
+      <div id="status" class="status">Aim with the mouse. Hold <b>Throw</b> (or Space) to charge, release to deliver.</div>
+      <div class="stones" id="stones" aria-label="Stones remaining"></div>
+    </div>
+
+    <div class="panel meters">
+      <label>Weight <span id="power-value">58</span>
+        <span class="meter"><span id="power-fill"></span></span>
+      </label>
+      <label>Handle / curl <span id="spin-value">in-turn · 1.0</span>
+        <span class="spin-track"><span id="spin-marker"></span></span>
+      </label>
+      <div class="row">
+        <button id="spin-left" type="button" title="Out-turn (Q)">&#8634; Out-turn</button>
+        <button id="spin-right" type="button" title="In-turn (E)">In-turn &#8635;</button>
+      </div>
+    </div>
+
+    <div class="panel actions">
+      <button id="throw" class="primary" type="button">Hold to charge · release to throw</button>
+      <button id="new-game" type="button">New match</button>
+      <p class="hint">While your stone slides, <b>hold mouse or Space to sweep</b> — sweeping makes it run farther and straighter.</p>
+    </div>
+  </section>
+
+  <section class="below">
+    <div class="panel scoreboard">
+      <h2>Scoreboard</h2>
+      <table>
+        <thead><tr><th>Team</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot red-dot"></span>Red (you)</td><td id="r1">–</td><td id="r2">–</td><td id="r3">–</td><td id="r4">–</td><td id="rt">0</td></tr>
+          <tr><td><span class="dot yellow-dot"></span>Yellow</td><td id="y1">–</td><td id="y2">–</td><td id="y3">–</td><td id="y4">–</td><td id="yt">0</td></tr>
+        </tbody>
+      </table>
+      <p id="last-shot" class="last-shot">Four stones each per end. Closest stone to the button scores — one point for every stone closer than the rival's best.</p>
+    </div>
+
+    <div class="panel how">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>Aim:</b> mouse, or <kbd>A</kbd>/<kbd>D</kbd>. The dotted line previews the curl.</li>
+        <li><b>Weight:</b> hold <kbd>Space</kbd> or the Throw button, release at the weight you want. <kbd>W</kbd>/<kbd>S</kbd> or mouse wheel fine-tunes.</li>
+        <li><b>Curl:</b> <kbd>Q</kbd>/<kbd>E</kbd> sets the handle. More handle, more bend late in the shot.</li>
+        <li><b>Sweep:</b> hold mouse or <kbd>Space</kbd> while the stone runs to carry it farther.</li>
+        <li><b>Strategy:</b> draw to the button, hide behind guards, or throw takeout weight and clear the house.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Original game · Runs fully offline · No accounts, no tracking</footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
